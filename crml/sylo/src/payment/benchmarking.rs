@@ -18,7 +18,7 @@
 
 use super::*;
 
-use frame_benchmarking::{account, benchmarks};
+use frame_benchmarking::{account, benchmarks, whitelisted_caller};
 use frame_system::RawOrigin;
 
 use crate::payment::Module as SyloPayment;
@@ -36,7 +36,7 @@ benchmarks! {
 	}
 
 	revoke_payment_account_self {
-		let recipient: T::AccountId = account("recipient", 0, SEED);
+		let recipient: T::AccountId = whitelisted_caller();
 		let _ = <SyloPayment<T>>::set_payment_account(RawOrigin::Root.into(), recipient.clone());
 	}: _(RawOrigin::Signed(recipient.clone()))
 	verify {
